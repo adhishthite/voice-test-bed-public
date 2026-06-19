@@ -1,0 +1,50 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+# Pinned to Python 3.11 because of DeepFilterNet 3 (denoise). Its native core
+# `deepfilterlib==0.5.6` ships wheels only through cp311, and `deepfilternet`
+# also requires numpy<2.0 (which itself has no 3.13 wheels). 3.11 is the newest
+# Python where the whole stack — DeepFilterNet, numpy, torch, Silero, FastAPI —
+# resolves. See backend/README.md for the full rationale.
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "fastapi>=0.137.0",
+    "google-genai>=2.8.0",
+    # numpy capped <2.0: DeepFilterNet 0.5.6 requires it. Our usage (frombuffer,
+    # interp, zeros, empty) is fully 1.x-compatible.
+    "numpy>=1.22,<2.0",
+    "python-dotenv>=1.2.2",
+    "pyyaml>=6.0",
+    "uvicorn>=0.49.0",
+    "websockets>=16.0",
+    # Real-time voice activity detection, mirroring the client's pipeline.
+    # torch is heavy (~hundreds of MB); the backend degrades gracefully and
+    # runs without VAD if these fail to import (see services/silero_vad.py).
+    "silero-vad>=5.1",
+    # torch/torchaudio are held on the 2.0 line: DeepFilterNet 0.5.6 imports
+    # `torchaudio.backend`, which was removed in torchaudio 2.2. 2.0.x is the
+    # last line that still has it. silero-vad only needs torch>=1.12 /
+    # torchaudio>=0.12 (no upper bound), so it's fine here. torchaudio 2.0.2
+    # pins torch==2.0.1, so the pair resolves together.
+    "torch>=2.0,<2.1",
+    "torchaudio>=2.0,<2.1",
+    # DeepFilterNet 3 — optional speech enhancement (noise suppression). Pulls
+    # the native `deepfilterlib` (cp311 only) and pins numpy<2.0; together with
+    # the torchaudio.backend requirement this is why the project is held at
+    # Python 3.11 + the torch 2.0 line. Guarded like VAD: the backend degrades
+    # gracefully if it fails to import.
+    "deepfilternet>=0.5.6",
+    "python-multipart>=0.0.32",
+]
+
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.0",
+    "ruff>=0.15.17",
+]

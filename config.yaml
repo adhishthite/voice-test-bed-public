@@ -1,0 +1,42 @@
+# VoiceTestBed configuration
+# =============================
+# Non-secret, version-controlled defaults for the backend.
+#
+# Secrets do NOT belong here — keep GOOGLE_API_KEY / GOOGLE_CLOUD_PROJECT /
+# GOOGLE_CLOUD_LOCATION in backend/.env.
+#
+# Precedence (highest first):  environment variable  >  this file  >  built-in default
+# The matching env var for each field is noted in a comment.
+
+gemini:
+  # Live API model driving live + replay voice sessions.   env: GEMINI_LIVE_MODEL
+  live_model: gemini-3.1-flash-live-preview
+  # Prebuilt voice name.                                    env: GEMINI_VOICE
+  voice: Puck
+  # Model used for post-call transcript analysis.           env: GEMINI_ANALYSIS_MODEL
+  analysis_model: gemini-2.5-flash
+
+# Silero VAD — initial/default parameters. Operators can still override these
+# per-session from the UI; these values seed the panel and act as the fallback
+# for any client that connects without specifying them.
+vad:
+  enabled: true
+  threshold: 0.7              # speech-probability cutoff (0.0–1.0)
+  min_silence_duration_ms: 300  # silence held before declaring speech-end
+  speech_pad_ms: 100         # padding added to each detected segment
+  sampling_rate: 16000       # 8000 or 16000 only (model-mandated chunk size)
+
+# DeepFilterNet 3 — optional speech enhancement (noise suppression) applied to
+# the caller's mic audio *before* VAD and Gemini. There is no "v4"; v3 is the
+# latest model. On by default (demo). Note it runs natively at 48 kHz (so each
+# chunk is resampled 16k<->48k) and adds latency; turn it off per session from
+# the UI if needed. Heavy deps (torch + deepfilternet); the backend degrades
+# gracefully and runs without denoise if they fail to import.
+denoise:
+  enabled: true
+  atten_lim_db: 0      # max noise attenuation in dB; 0 = unlimited (strongest)
+  post_filter: false   # comb post-filter — trims residual "musical" noise
+
+storage:
+  # Where session metadata (SQLite) and raw PCM chunks are written. env: DATA_DIR
+  data_dir: ./data
