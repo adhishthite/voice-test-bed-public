@@ -7,7 +7,7 @@ This file serves as a local `.agents` configuration equivalent. It contains proj
     - **Language**: TypeScript exclusively. Do not write plain JavaScript files unless strictly necessary for API limitations (e.g. `pcm-processor.js` for AudioWorklet execution context compatibility).
     - **Framework**: React via Vite.
     - **Styling**: Tailwind CSS (v3.4.1) & ShadCN UI. Do not use Tailwind v4 syntax, as the build chain specifically targets v3 for ShadCN component compatibility.
-    - **Package Manager**: `bun`. **Never use `npm`, `yarn`, or `pnpm`.**
+    - **Package Manager**: `npm`. **Never use `bun`, `yarn`, or `pnpm`.**
 
 2. **Backend**:
     - **Language**: Python **3.11** (pinned). Held at 3.11 by the optional DeepFilterNet 3 denoise feature — its native `deepfilterlib` ships cp311 wheels only and requires `numpy<2.0`. Do not bump unless denoise is dropped or upstream ships newer wheels. See `backend/README.md`.

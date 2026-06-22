@@ -9,11 +9,11 @@ The application leverages a **FastAPI** backend for WebSocket communication and 
 - **Real-Time Voice Streaming**: Utilizes raw little-endian 16-bit PCM bytes at 24kHz for instantaneous audio streaming via WebSockets.
 - **Modern UI**: Designed with Glassmorphism, dark-mode, and a dynamic audio visualizer to replicate high-end premium products.
 - **FastAPI Backend**: Asynchronous and highly performant backend scaffolding using Python's FastAPI.
-- **Unified Build System**: A root-level `Makefile` orchestrates both Python (via `uv`) and Node.js (via `bun`) execution flows effortlessly.
+- **Unified Build System**: A root-level `Makefile` orchestrates both Python (via `uv`) and Node.js (via `npm`) execution flows effortlessly.
 - **Audio Cleanup & Gating Pipeline**: Config-driven **Silero VAD** and **DeepFilterNet 3** denoise. It features **Deterministic Turn-Gating** (with a rolling silence prefix and a duration-based backchannel filter to drop short noises/coughs) and supports tuned automatic VAD or full **Manual VAD Control** (disabling Gemini's server-side VAD). Both degrade gracefully if heavy deps are absent and are highly tunable from the UI. Defaults live in the repo-root [`config.yaml`](config.yaml); see [`backend/README.md`](backend/README.md).
 
 ## Requirements
-- [bun](https://bun.sh/) (for JS package management)
+- [npm](https://www.npmjs.com/) (for JS package management)
 - [uv](https://github.com/astral-sh/uv) (for Python package and environment management)
 - **Python 3.11** (pinned — see note below)
 
